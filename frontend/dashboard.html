@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - AI Resume Analyzer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header / Nav -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-cubes"></i> AI Resume Analyzer
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li data-auth-only style="display: none;"><a href="dashboard.html" class="active">Dashboard</a></li>
+                <li data-auth-only style="display: none;"><a href="upload.html">Scan Resume</a></li>
+                <li data-auth-only style="display: none;" class="auth-user-block">
+                    <span id="nav-username" style="color: var(--color-primary); margin-right: 15px; font-weight: 700;"></span>
+                    <button id="btn-logout" class="btn-nav-action"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                </li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Main Dashboard Section -->
+    <div class="dashboard-grid">
+        
+        <!-- Header Banner -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 1rem;">
+            <div>
+                <h2 style="font-size: 1.85rem; font-weight: 800; color: var(--text-main); letter-spacing: -0.5px;">Candidate Dashboard</h2>
+                <p style="font-size: 0.95rem; color: var(--text-muted); margin-top: 0.2rem;">Track and review your automated ATS resume scans and job alignment reports.</p>
+            </div>
+            <div style="display: flex; gap: 0.75rem;">
+                <a href="builder.html" class="btn-primary" style="text-decoration: none; background: linear-gradient(135deg, #0ea5e9 0%, #4f46e5 100%);">
+                    <i class="fas fa-pen"></i> Create from Scratch
+                </a>
+                <a href="upload.html" class="btn-primary" style="text-decoration: none;">
+                    <i class="fas fa-plus"></i> Scan New Resume
+                </a>
+            </div>
+        </div>
+
+        <!-- Stats Bar -->
+        <div class="stats-bar">
+            <div class="stat-card">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                    <div style="color: var(--text-muted); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Resumes Uploaded</div>
+                    <i class="fas fa-file-upload" style="color: var(--color-primary); font-size: 1.2rem; opacity: 0.8;"></i>
+                </div>
+                <div id="stat-total-resumes" class="stat-num">0</div>
+            </div>
+            <div class="stat-card">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                    <div style="color: var(--text-muted); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Analyses Conducted</div>
+                    <i class="fas fa-chart-bar" style="color: var(--color-secondary); font-size: 1.2rem; opacity: 0.8;"></i>
+                </div>
+                <div id="stat-total-analyses" class="stat-num">0</div>
+            </div>
+            <div class="stat-card">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                    <div style="color: var(--text-muted); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Average ATS Score</div>
+                    <i class="fas fa-percentage" style="color: var(--color-success); font-size: 1.2rem; opacity: 0.8;"></i>
+                </div>
+                <div id="stat-avg-score" class="stat-num">0%</div>
+            </div>
+        </div>
+
+        <!-- Recent Analyses Table -->
+        <div class="glass-panel" style="padding: 2.2rem;">
+            <h3 style="margin-bottom: 1.8rem; display: flex; align-items: center; gap: 0.6rem; font-size: 1.25rem; font-weight: 800;">
+                <i class="fas fa-history" style="color: var(--color-primary);"></i> Recent Scans & Reports
+            </h3>
+            
+            <div style="overflow-x: auto;">
+                <table class="dashboard-table">
+                    <thead>
+                        <tr>
+                            <th>Resume Filename</th>
+                            <th>Job Profile Target</th>
+                            <th>ATS Score</th>
+                            <th>Job Alignment</th>
+                            <th>Date Scanned</th>
+                            <th style="width: 80px; text-align: center;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recent-analyses-body" style="font-size: 0.95rem;">
+                        <!-- JS injected -->
+                        <tr>
+                            <td colspan="6" style="padding: 3rem; text-align: center; color: var(--text-muted);">
+                                <i class="fas fa-spinner fa-spin" style="font-size: 1.5rem; color: var(--color-primary); margin-bottom: 0.5rem;"></i><br>Loading scan records...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    
+
+    <script src="js/main.js"></script>
+</body>
+</html>

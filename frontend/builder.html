@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Builder - AI Resume Analyzer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="builder-page-body">
+
+    <!-- Top Action Nav -->
+    <div class="builder-nav">
+        <div class="builder-nav-left">
+            <a href="dashboard.html" class="btn-builder-back">
+                <i class="fas fa-arrow-left"></i> Exit to Dashboard
+            </a>
+            <span class="builder-nav-title">Interactive Resume Builder</span>
+        </div>
+        
+        <div class="builder-nav-center">
+            <label for="builder-template-select" class="builder-nav-label">Layout:</label>
+            <select id="builder-template-select" class="builder-nav-select">
+                <option value="classic">Classic (Serif Centered)</option>
+                <option value="traditional">Traditional (Elegant Block)</option>
+                <option value="prime-ats">Prime ATS (Clean Single-Column)</option>
+                <option value="specialist">Specialist (Indigo Modern Grid)</option>
+                <option value="clean">Clean (Minimalist Sans)</option>
+                <option value="simple-ats">Simple ATS (Clean Lines)</option>
+                <option value="corporate">Corporate (Executive Slate Banded)</option>
+                <option value="clear">Clear (Modern Teal Header)</option>
+                <option value="precision-ats">Precision ATS (Dense Bulleted)</option>
+            </select>
+        </div>
+        
+        <div class="builder-nav-right">
+            <button type="button" id="btn-save-builder" class="btn-builder-save">
+                <i class="fas fa-save"></i> Save & Generate PDF
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Workspace Split Pane -->
+    <div class="builder-workspace">
+        
+        <!-- Left Pane: Editor Forms -->
+        <div class="builder-form-pane">
+            
+            <!-- Tab Links Header -->
+            <div class="builder-tabs">
+                <button type="button" class="builder-tab-btn active" data-tab="tab-personal">Personal</button>
+                <button type="button" class="builder-tab-btn" data-tab="tab-summary">Summary</button>
+                <button type="button" class="builder-tab-btn" data-tab="tab-experience">Experience</button>
+                <button type="button" class="builder-tab-btn" data-tab="tab-education">Education</button>
+                <button type="button" class="builder-tab-btn" data-tab="tab-skills">Skills</button>
+            </div>
+
+            <!-- Tab 1: Personal Details -->
+            <div id="tab-personal" class="builder-tab-content active">
+                <h3 class="builder-section-title">Personal Details</h3>
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" id="input-name" class="form-input" placeholder="e.g. Sophia Walton">
+                    </div>
+                    <div class="form-group full-width">
+                        <label class="form-label">Professional Job Title</label>
+                        <input type="text" id="input-title" class="form-input" placeholder="e.g. Senior Full Stack Engineer">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" id="input-email" class="form-input" placeholder="e.g. sophia@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Phone Number</label>
+                        <input type="text" id="input-phone" class="form-input" placeholder="e.g. +1-202-555-0143">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Location (City, State)</label>
+                        <input type="text" id="input-location" class="form-input" placeholder="e.g. London, UK">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Website / LinkedIn / GitHub</label>
+                        <input type="text" id="input-link" class="form-input" placeholder="e.g. linkedin.com/in/sophia">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 2: Profile Summary -->
+            <div id="tab-summary" class="builder-tab-content">
+                <h3 class="builder-section-title">Professional Summary</h3>
+                <p class="builder-section-desc">Write a short, engaging description introducing your expertise, key achievements, and target goals.</p>
+                <div class="form-group full-width">
+                    <textarea id="input-summary" class="form-textarea" rows="10" placeholder="e.g. Innovative Product Designer and UX Researcher with 3+ years of experience constructing intuitive SaaS interfaces..."></textarea>
+                </div>
+            </div>
+
+            <!-- Tab 3: Work Experience -->
+            <div id="tab-experience" class="builder-tab-content">
+                <div class="builder-header-row">
+                    <h3 class="builder-section-title">Employment History</h3>
+                    <button type="button" id="btn-add-job" class="btn-builder-add">
+                        <i class="fas fa-plus"></i> Add Job
+                    </button>
+                </div>
+                <p class="builder-section-desc">Include your roles, companies, dates, and clear impact-focused bullet points.</p>
+                
+                <div id="experience-items-list" class="builder-dynamic-list">
+                    <!-- Dynamically populated job forms -->
+                </div>
+            </div>
+
+            <!-- Tab 4: Education -->
+            <div id="tab-education" class="builder-tab-content">
+                <div class="builder-header-row">
+                    <h3 class="builder-section-title">Education Credentials</h3>
+                    <button type="button" id="btn-add-edu" class="btn-builder-add">
+                        <i class="fas fa-plus"></i> Add Education
+                    </button>
+                </div>
+                <p class="builder-section-desc">Add your academic background, degrees, certifications, and institutions.</p>
+                
+                <div id="education-items-list" class="builder-dynamic-list">
+                    <!-- Dynamically populated education forms -->
+                </div>
+            </div>
+
+            <!-- Tab 5: Skills -->
+            <div id="tab-skills" class="builder-tab-content">
+                <h3 class="builder-section-title">Core Skills</h3>
+                <p class="builder-section-desc">List your skills (separated by commas). These will be rendered as key badges in the template and used for ATS keyword indexing.</p>
+                <div class="form-group full-width">
+                    <label class="form-label">Skills List (Comma Separated)</label>
+                    <textarea id="input-skills" class="form-textarea" rows="6" placeholder="e.g. HTML, CSS, JavaScript, React, Node.js, REST API, Git, Figma, UX Design"></textarea>
+                </div>
+            </div>
+
+        </div>
+        
+        <!-- Right Pane: Live Scale Preview -->
+        <div class="builder-preview-pane">
+            <div class="preview-zoom-wrapper">
+                <div id="resume-preview-sheet" class="preview-sheet">
+                    <!-- Instantly updated rendered markup goes here -->
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Template Suggester Modal / Setup Wizard (Shown when creating from scratch) -->
+    <div id="builder-setup-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content premium-setup-card">
+            <h3 class="setup-modal-title"><i class="fas fa-magic"></i> Suggest Template by Role</h3>
+            <p class="setup-modal-desc">Select your target role to receive our recommended ATS resume layout and sample contents.</p>
+            
+            <div class="form-group full-width">
+                <label class="form-label" style="font-weight: 700;">Target Role / Profession</label>
+                <select id="setup-role-select" class="setup-select">
+                    <option value="">-- Choose a Role --</option>
+                    <optgroup label="Technology & Design">
+                        <option value="software-engineer">Software Engineer</option>
+                        <option value="uiux-designer">UI/UX Designer</option>
+                        <option value="product-manager">Product Manager</option>
+                        <option value="data-analyst">Data Analyst</option>
+                    </optgroup>
+                    <optgroup label="Education">
+                        <option value="college-admissions">Admissions Counselor</option>
+                        <option value="teacher">High School Teacher</option>
+                        <option value="college-professor">College Professor</option>
+                        <option value="elementary-teacher">Elementary Teacher</option>
+                    </optgroup>
+                    <optgroup label="Government">
+                        <option value="federal-gov">Federal Analyst</option>
+                        <option value="correctional-officer">Correctional Officer</option>
+                        <option value="city-manager">City Manager</option>
+                        <option value="postal-worker">Postal Service Worker</option>
+                    </optgroup>
+                    <optgroup label="Engineering">
+                        <option value="civil-engineer">Civil Engineer</option>
+                        <option value="electrical-engineer">Electrical Engineer</option>
+                        <option value="mechanical-engineer">Mechanical Engineer</option>
+                        <option value="technician-eng">Systems Technician</option>
+                    </optgroup>
+                    <optgroup label="Retail & Sales">
+                        <option value="store-manager">Store Manager</option>
+                        <option value="shop-assistant">Retail Assistant</option>
+                        <option value="retail-manager">Sales Manager</option>
+                        <option value="cashier">Retail Cashier</option>
+                    </optgroup>
+                </select>
+            </div>
+            
+            <div id="setup-suggestion-box" class="setup-suggestion-info" style="display: none;">
+                <div class="suggestion-pill">
+                    <i class="fas fa-check-circle"></i> Recommended Template: <span id="setup-recommended-name" style="font-weight: 700;">Classic</span>
+                </div>
+                <p id="setup-recommendation-reason" style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem; line-height: 1.4;"></p>
+            </div>
+            
+            <div class="form-group full-width">
+                <label class="form-label" style="font-weight: 700;">Design Layout (Template)</label>
+                <select id="setup-template-select" class="setup-select">
+                    <option value="classic">Classic (Serif Centered)</option>
+                    <option value="traditional">Traditional (Elegant Block)</option>
+                    <option value="prime-ats">Prime ATS (Clean Single-Column)</option>
+                    <option value="specialist">Specialist (Indigo Modern Grid)</option>
+                    <option value="clean">Clean (Minimalist Sans)</option>
+                    <option value="simple-ats">Simple ATS (Clean Lines)</option>
+                    <option value="corporate">Corporate (Executive Slate Banded)</option>
+                    <option value="clear">Clear (Modern Teal Header)</option>
+                    <option value="precision-ats">Precision ATS (Dense Bulleted)</option>
+                </select>
+            </div>
+
+            <div class="form-group full-width" style="margin-bottom: 0.5rem;">
+                <label class="checkbox-container" style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; color: var(--text-main); cursor: pointer;">
+                    <input type="checkbox" id="setup-prepopulate-check" checked style="width: 18px; height: 18px; cursor: pointer;">
+                    Pre-populate with sample content for this role
+                </label>
+            </div>
+            
+            <div class="modal-buttons" style="display: flex; gap: 1rem; width: 100%; margin-top: 0.5rem;">
+                <button type="button" id="btn-setup-create" class="btn-primary" style="flex: 1; padding: 0.8rem; font-weight: 700; border: none; border-radius: 8px;">Create & Customize</button>
+                <button type="button" id="btn-setup-blank" class="btn-setup-cancel" style="padding: 0.8rem 1.2rem; font-weight: 600; border: 1px solid var(--border-glass, rgba(0,0,0,0.15)); border-radius: 8px; background: transparent; color: var(--text-muted); cursor: pointer;">Start Blank</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

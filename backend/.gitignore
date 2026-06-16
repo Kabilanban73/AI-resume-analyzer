@@ -1,0 +1,22 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Local database file
+backend/database/database.db
+
+# Uploads directory files (except .gitkeep)
+backend/uploads/resumes/*
+!backend/uploads/resumes/.gitkeep
+
+# Environment variables
+.env
+backend/.env
+
+# IDE and system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

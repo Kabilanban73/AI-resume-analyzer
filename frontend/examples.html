@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Examples - AI Resume Analyzer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header / Nav -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-cubes"></i> AI Resume Analyzer
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li data-auth-only style="display: none;"><a href="dashboard.html">Dashboard</a></li>
+                <li data-auth-only style="display: none;"><a href="upload.html">Scan Resume</a></li>
+                <li data-guest-only><a href="login.html">Login</a></li>
+                <li data-guest-only><a href="register.html">Register</a></li>
+                <li data-auth-only style="display: none;" class="auth-user-block">
+                    <span id="nav-username" style="color: var(--color-primary); margin-right: 15px; font-weight: 700;"></span>
+                    <button id="btn-logout" class="btn-nav-action"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                </li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Breadcrumbs -->
+    <div class="breadcrumbs">
+        <a href="index.html">Home</a>
+        <span>&gt;</span>
+        <a href="examples.html" style="color: var(--color-primary); font-weight: 600;">Resume Examples</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="templates-hero" style="padding-bottom: 1rem;">
+        <span class="hero-subtitle">Industry Standards</span>
+        <h1>Resume Examples by Profession</h1>
+        <p>Browse real-world professional resume examples that successfully landed callbacks at top companies. Click on an example to instantly analyze its ATS score or load it in the interactive builder to customize it.</p>
+    </section>
+
+    <!-- Search Input Area -->
+    <div class="search-container">
+        <div class="search-box">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" id="example-search-input" placeholder="Type your job title (e.g. Teacher, Engineer...)">
+        </div>
+    </div>
+
+    <!-- Quick Categories Navigation -->
+    <div class="categories-nav">
+        <button type="button" class="category-link active" data-category="all">All Examples</button>
+        <button type="button" class="category-link" data-category="tech">Tech & Design</button>
+        <button type="button" class="category-link" data-category="education">Education</button>
+        <button type="button" class="category-link" data-category="government">Government</button>
+        <button type="button" class="category-link" data-category="engineering">Engineering</button>
+        <button type="button" class="category-link" data-category="retail">Retail</button>
+    </div>
+
+    <!-- MAIN EXAMPLES AREA -->
+    <div id="examples-container">
+
+        <!-- CATEGORY: TECH & DESIGN -->
+        <div class="examples-section" id="cat-tech" data-cat-name="tech">
+            <div class="examples-section-header">
+                <div>
+                    <h2 class="examples-section-title">
+                        <i class="fas fa-code" style="color: var(--color-primary);"></i> Technology & Design
+                        <span class="examples-section-count">12</span>
+                    </h2>
+                    <p class="examples-section-desc">Innovative developer and design resume models demonstrating clear technical capabilities, system architectures, and interface layout experiences.</p>
+                </div>
+            </div>
+            
+            <div class="templates-grid">
+                <!-- Card 1 -->
+                <div class="template-card" data-job-title="software engineer">
+                    <div class="template-overlay">
+                        <button type="button" class="btn-example-builder" data-example-id="software-engineer">Use in Builder</button>
+                        <button type="button" class="btn-example-analyze" data-example-id="software-engineer">Analyze Score</button>
+                    </div>
+                    <div class="template-preview-wrapper" style="height: 190px; padding: 1.2rem; overflow: hidden;">
+                        <div style="font-size: 0.75rem; color: #475569; display: flex; flex-direction: column; gap: 0.3rem;">
+                            <strong style="font-size: 0.95rem; color: #0f172a;">Kabilan Ban</strong>
+                            <span style="font-weight: 600; color: var(--color-primary);">Full Stack Engineer</span>
+                            <span style="font-size: 0.7rem; color: #94a3b8;">kabilan@gmail.com | London, UK</span>
+                            <p style="margin-top: 0.4rem; border-top: 1px solid #e2e8f0; padding-top: 0.4rem; line-height: 1.3;">Highly motivated engineer with 4+ years of experience designing scalable REST APIs and React portals...</p>
+                        </div>
+                    </div>
+                    <div class="template-info">
+                        <span class="template-name">Software Engineer</span>
+                        <span class="template-tag">Technology</span>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="template-card" data-job-title="ui ux designer">
+                    <div class="template-overlay">
+                        <button type="button" class="btn-example-builder" data-example-id="uiux-designer">Use in Builder</button>
+                        <button type="button" class="btn-example-analyze" data-example-id="uiux-designer">Analyze Score</button>
+                    </div>
+                    <div class="template-preview-wrapper" style="height: 190px; padding: 1.2rem; overflow: hidden;">
+                        <div style="font-size: 0.75rem; color: #475569; display: flex; flex-direction: column; gap: 0.3rem;">
+                            <strong style="font-size: 0.95rem; color: #0f172a;">Sophia Walton</strong>
+                            <span style="font-weight: 600; color: var(--color-primary);">Product Designer</span>
+                            <span style="font-size: 0.7rem; color: #94a3b8;">sophia.design | London, UK</span>
+                            <p style="margin-top: 0.4rem; border-top: 1px solid #e2e8f0; padding-top: 0.4rem; line-height: 1.3;">UX Researcher and Designer with 3 years of experience building responsive SaaS applications and design systems...</p>
+                        </div>
+                    </div>
+                    <div class="template-info">
+                        <span class="template-name">UI/UX Designer</span>
+                        <span class="template-tag">Design</span>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="template-card" data-job-title="data analyst">
+                    <div class="template-overlay">
+                        <button type="button" class="btn-example-builder" data-example-id="data-analyst">Use in Builder</button>
+                        <button type="button" class="btn-example-analyze" data-example-id="data-analyst">Analyze Score</button>
+                    </div>
+                    <div class="template-preview-wrapper" style="height: 190px; padding: 1.2rem; overflow: hidden;">
+                        <div style="font-size: 0.75rem; color: #475569; display: flex; flex-direction: column; gap: 0.3rem;">
+                            <strong style="font-size: 0.95rem; color: #0f172a;">Alice Cooper</strong>
+                            <span style="font-weight: 600; color: var(--color-primary);">Data Analyst</span>
+                            <span style="font-size: 0.7rem; color: #94a3b8;">New York, NY | SQL & Tableau</span>
+                            <p style="margin-top: 0.4rem; border-top: 1px solid #e2e8f0; padding-top: 0.4rem; line-height: 1.3;">Analytical specialist with 2 years of experience building metrics databases and automating SQL reports...</p>
+                        </div>
+                    </div>
+                    <div class="template-info">
+                        <span class="template-name">Data Analyst</span>
+                        <span class="template-tag">Technology</span>
+                    </div>
+                </div>
+                <!-- Card 4 -->
+                <div class="template-card" data-job-title="product manager">
+                    <div class="template-overlay">
+                        <button type="button" class="btn-example-builder" data-example-id="product-manager">Use in Builder</button>
+                        <button type="button" class="btn-example-analyze" data-example-id="product-manager">Analyze Score</button>
+                    </div>
+                    <div class="template-preview-wrapper" style="height: 190px; padding: 1.2rem; overflow: hidden;">
+                        <div style="font-size: 0.75rem; color: #475569; display: flex; flex-direction: column; gap: 0.3rem;">
+                            <strong style="font-size: 0.95rem; color: #0f172a;">Marcus Aurelius</strong>
+                            <span style="font-weight: 600; color: var(--color-primary);">Technical Product Manager</span>
+                            <span style="font-size: 0.7rem; color: #94a3b8;">Seattle, WA | Certified Scrum Master</span>
+                            <p style="margin-top: 0.4rem; border-top: 1px solid #e2e8f0; padding-top: 0.4rem; line-height: 1.3;">Result-oriented Technical PM with a track record of leading cross-functional developer teams...</p>
+                        </div>
+                    </div>
+                    <div class="template-info">
+                        <span class="template-name">Product Manager</span>
+                        <span class="template-tag">Management</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CATEGORY: EDUCATION -->
+        <div class="examples-section" id="cat-education" data-cat-name="education">
+            <div class="examples-section-header">
+                <div>
+                    <h2 class="examples-section-title">
+                        <i class="fas fa-graduation-cap" style="color: var(--color-primary);"></i> Education
+                        <span class="examples-section-count">35</span>
+                    </h2>
+                    <p class="examples-section-desc">A great education resume is like a well-planned lesson: it gets to the objective in an engaging manner. Our education resume examples help you graduate from applicant to employee.</p>
+                </div>
+            </div>
+            
+            <div class="templates-grid">
+                <!-- Card 1 -->
+                <div class="template-card" data-job-title="college admissions">
+                    <div class="template-overlay">
+                        <button type="button" class="btn-example-builder" data-example-id="college-admissions">Use in Builder</button>
+                        <button type="button" class="btn-example-analyze" data-example-id="college-admissions">Analyze Score</button>
+                    </div>
+                    <div class="template-preview-wrapper" style="height: 190px; padding: 1.2rem; overflow: hidden;">
+                        <div style="font-size: 0.75rem; color: #475569; display: flex; flex-direction: column; gap: 0.3rem;">
+                            <strong style="font-size: 0.95rem; color: #0f172a;">David Clark</strong>
+                            <span style="font-weight: 600; color: var(--color-primary);">Admissions Counselor</span>
+                            <span style="font-size: 0.7rem; color: #94a3b8;">david@example.com | Boston, MA</span>
+                            <p style="margin-top: 0.4rem; border-top: 1px solid #e2e8f0; padding-top: 0.4rem; line-height: 1.3;">Dedicated counselor with 4 years of experience guiding prospective students through application paths...</p>
+                        </div>
+                    </div>
+                    <div class="template-info">
+                        <span class="template-name">College Admissions</span>
+                        <span class="template-tag">Education</span>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="template-card" data-job-title="teacher">
+                    <div class="template-overlay">
+                        <button type="button" class="btn-example-builder" data-example-id="teacher">Use in Builder</button>
+                        <button type="button" class="btn-example-analyze" data-example-id="teacher">Analyze Score</button>
+                    </div>
+                    <div class="template-preview-wrapper" style="height: 190px; padding: 1.2rem; overflow: hidden;">
+                        <div style="font-size: 0.75rem; color: #475569; display: flex; flex-direction: column; gap: 0.3rem;">
+                            <strong style="font-size: 0.95rem; color: #0f172a;">Emily Blunt</strong>
+                            <span style="font-weight: 600; color: var(--color-primary);">High School Teacher</span>
+                            <span style="font-size: 0.7rem; color: #94a3b8;">emily@example.com | Chicago, IL</span>
+                            <p style="margin-top: 0.4rem; border-top: 1px solid #e2e8f0; padding-top: 0.4rem; line-height: 1.3;">Passionate High School History Teacher with 6+ years of creating engaging lesson designs...</p>
+                        </div>
+                    </div>
+                    <div class="template-info">
+                        <span class="template-name">Teacher</span>
+                        <span class="template-tag">Education</span>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="template-card" data-job-title="college professor">
+                    <div class="template-overlay">
+                        <button type="button" class="btn-example-builder" data-example-id="college-professor">Use in Builder</button>
+                        <button type="button" class="btn-example-analyze" data-example-id="college-professor">Analyze Score</button>
+                    </div>
+                    <div class="template-preview-wrapper" style="height: 190px; padding: 1.2rem; overflow: hidden;">
+                        <div style="font-size: 0.75rem; color: #475569; display: flex; flex-direction: column; gap: 0.3rem;">
+                            <strong style="font-size: 0.95rem; color: #0f172a;">Dr. Alan Turing</strong>
+                            <span style="font-weight: 600; color: var(--color-primary);">Professor of Computer Science</span>
+                            <span style="font-size: 0.7rem; color: #94a3b8;">turing@example.com | Princeton, NJ</span>
+                            <p style="margin-top: 0.4rem; border-top: 1px solid #e2e8f0; padding-top: 0.4rem; line-height: 1.3;">Distinguished professor and logic researcher with 10+ years of teaching computational systems...</p>
+                        </div>
+                    </div>
+                    <div class="template-info">
+                        <span class="template-name">College Professor</span>
+                        <span class="template-tag">Education</span>
+                    </div>
+                </div>
+                <!-- Card 4 -->
+                <div class="template-card" data-job-title="elementary school teacher">
+                    <div class="template-overlay">
+                        <button type="button" class="btn-example-builder" data-example-id="elementary-teacher">Use in Builder</button>
+                        <button type="button" class="btn-example-analyze" data-example-id="elementary-teacher">Analyze Score</button>
+                    </div>
+                    <div class="template-preview-wrapper" style="height: 190px; padding: 1.2rem; overflow: hidden;">
+                        <div style="font-size: 0.75rem; color: #475569; display: flex; flex-direction: column; gap: 0.3rem;">
+                            <strong style="font-size: 0.95rem; color: #0f172a;">Jessica Day</strong>
+                            <span style="font-weight: 600; color: var(--color-primary);">Elementary Teacher</span>
+                            <span style="font-size: 0.7rem; color: #94a3b8;">jessica@example.com | Los Angeles, CA</span>
+                            <p style="margin-top: 0.4rem; border-top: 1px solid #e2e8f0; padding-top: 0.4rem; line-height: 1.3;">Enthusiastic primary school educator focusing on early childhood developmental milestones...</p>
+                        </div>
+                    </div>
+                    <div class="template-info">
+                        <span class="template-name">Elementary School Teacher</span>
+                        <span class="template-tag">Education</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="examples-sublinks">
+                <button class="examples-sublink-btn" data-sub-example="esl-teacher">ESL Teacher</button>
+                <button class="examples-sublink-btn" data-sub-example="teacher-assistant">Teacher Assistant</button>
+                <button class="examples-sublink-btn" data-sub-example="high-school-teacher">High School Teacher</button>
+                <button class="examples-sublink-btn" data-sub-example="early-childhood-educator">Early Childhood Educator</button>
+            </div>
+        </div>
+
+        <!-- CATEGORY: GOVERNMENT -->
+        <div class="examples-section" id="cat-government" data-cat-name="government">
+            <div class="examples-section-header">
+                <div>
+                    <h2 class="examples-section-title">
+                        <i class="fas fa-landmark" style="color: var(--color-primary);"></i> Government
+                        <span class="examples-section-count">5</span>
+                    </h2>
+                    <p class="examples-section-desc">Cut through government hiring complexities. Our tailored examples follow precise agency protocols, transforming your experience into a resume that will give hiring managers a vote of confidence.</p>
+                </div>
+            </div>
+            
+            <div class="templates-grid">
+                <!-- Card 1 -->
+                <div class="template-card" data-job-title="federal officer">
+                    <div class="template-overlay">
+                        <button type="button" class="btn-example-builder" data-example-id="federal-gov">Use in Builder</button>
+                        <button type="button" class="btn-example-analyze" data-example-id="federal-gov">Analyze Score</button>
+                    </div>
+                    <div class="template-preview-wrapper" style="height: 190px; padding: 1.2rem; overflow: hidden;">
+                        <div style="font-size: 0.75rem; color: #475569; display: flex; flex-direction: column; gap: 0.3rem;">
+                            <strong style="font-size: 0.95rem; color: #0f172a;">Sarah Connor</strong>
+                            <span style="font-weight: 600; color: var(--color-primary);">Federal Analyst</span>
+                            <span style="font-size: 0.7rem; color: #94a3b8;">sarah@example.com | Washington, DC</span>
+                            <p style="margin-top: 0.4rem; border-top: 1px solid #e2e8f0; padding-top: 0.4rem; line-height: 1.3;">Security clearance holder with 5+ years of policy analysis, risk assessments, and report audits...</p>
+                        </div>
+                    </div>
+                    <div class="template-info">
+                        <span class="template-name">Federal</span>
+                        <span class="template-tag">Government</span>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="template-card" data-job-title="correctional officer">
+                    <div class="template-overlay">
+                        <button type="button" class="btn-example-builder" data-example-id="correctional-officer">Use in Builder</button>
+                        <button type="button" class="btn-example-analyze" data-example-id="correctional-officer">Analyze Score</button>
+                    </div>
+                    <div class="template-preview-wrapper" style="height: 190px; padding: 1.2rem; overflow: hidden;">
+                        <div style="font-size: 0.75rem; color: #475569; display: flex; flex-direction: column; gap: 0.3rem;">
+                            <strong style="font-size: 0.95rem; color: #0f172a;">John Miller</strong>
+                            <span style="font-weight: 600; color: var(--color-primary);">Correctional Officer</span>
+                            <span style="font-size: 0.7rem; color: #94a3b8;">john.m@example.com | Chicago, IL</span>
+                            <p style="margin-top: 0.4rem; border-top: 1px solid #e2e8f0; padding-top: 0.4rem; line-height: 1.3;">Dedicated security professional with 4 years of managing safety regulations and public relations...</p>
+                        </div>
+                    </div>
+                    <div class="template-info">
+                        <span class="template-name">Correctional Officer</span>
+                        <span class="template-tag">Government</span>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="template-card" data-job-title="city manager">
+                    <div class="template-overlay">
+                        <button type="button" class="btn-example-builder" data-example-id="city-manager">Use in Builder</button>
+                        <button type="button" class="btn-example-analyze" data-example-id="city-manager">Analyze Score</button>
+                    </div>
+                    <div class="template-preview-wrapper" style="height: 190px; padding: 1.2rem; overflow: hidden;">
+                        <div style="font-size: 0.75rem; color: #475569; display: flex; flex-direction: column; gap: 0.3rem;">
+                            <strong style="font-size: 0.95rem; color: #0f172a;">Bruce Wayne</strong>
+                            <span style="font-weight: 600; color: var(--color-primary);">City Manager</span>
+                            <span style="font-size: 0.7rem; color: #94a3b8;">wayne@example.com | Gotham, NJ</span>
+                            <p style="margin-top: 0.4rem; border-top: 1px solid #e2e8f0; padding-top: 0.4rem; line-height: 1.3;">Public administrator with 8+ years of municipal budgets, public programs, and department audits...</p>
+                        </div>
+                    </div>
+                    <div class="template-info">
+                        <span class="template-name">City Manager</span>
+                        <span class="template-tag">Government</span>
+                    </div>
+                </div>
+                <!-- Card 4 -->
+                <div class="template-card" data-job-title="postal service worker">
+                    <div class="template-overlay">
+                        <button type="button" class="btn-example-builder" data-example-id="postal-worker">Use in Builder</button>
+                        <button type="button" class="btn-example-analyze" data-example-id="postal-worker">Analyze Score</button>
+                    </div>
+                    <div class="template-preview-wrapper" style="height: 190px; padding: 1.2rem; overflow: hidden;">
+                        <div style="font-size: 0.75rem; color: #475569; display: flex; flex-direction: column; gap: 0.3rem;">
+                            <strong style="font-size: 0.95rem; color: #0f172a;">Clark Kent</strong>
+                            <span style="font-weight: 600; color: var(--color-primary);">Postal Service Agent</span>
+                            <span style="font-size: 0.7rem; color: #94a3b8;">clark.k@example.com | Metropolis, IL</span>
+                            <p style="margin-top: 0.4rem; border-top: 1px solid #e2e8f0; padding-top: 0.4rem; line-height: 1.3;">Dependable distribution clerk with 3 years of experience sorting logs, mails, and tracking packages...</p>
+                        </div>
+                    </div>
+                    <div class="template-info">
+                        <span class="template-name">Postal Service Worker</span>
+                        <span class="template-tag">Government</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="examples-sublinks">
+                <button class="examples-sublink-btn" data-sub-example="government">Government</button>
+            </div>
+        </div>
+
+        <!-- CATEGORY: ENGINEERING -->
+        <div class="examples-section" id="cat-engineering" data-cat-name="engineering">
+            <div class="examples-section-header">
+                <div>
+                    <h2 class="examples-section-title">
+                        <i class="fas fa-tools" style="color: var(--color-primary);"></i> Engineering
+                        <span class="examples-section-count">15</span>
+                    </h2>
+                    <p class="examples-section-desc">In the world of engineering, a solid resume is the blueprint for career success. We've calculated the perfect formula for showcasing your technical talents and building interview opportunities.</p>
+                </div>
+            </div>
+            
+            <div class="templates-grid">
+                <!-- Card 1 -->
+                <div class="template-card" data-job-title="civil engineer">
+                    <div class="template-overlay">
+                        <button type="button" class="btn-example-builder" data-example-id="civil-engineer">Use in Builder</button>
+                        <button type="button" class="btn-example-analyze" data-example-id="civil-engineer">Analyze Score</button>
+                    </div>
+                    <div class="template-preview-wrapper" style="height: 190px; padding: 1.2rem; overflow: hidden;">
+                        <div style="font-size: 0.75rem; color: #475569; display: flex; flex-direction: column; gap: 0.3rem;">
+                            <strong style="font-size: 0.95rem; color: #0f172a;">Bob Builder</strong>
+                            <span style="font-weight: 600; color: var(--color-primary);">Civil Engineer</span>
+                            <span style="font-size: 0.7rem; color: #94a3b8;">bob@example.com | Dallas, TX</span>
+                            <p style="margin-top: 0.4rem; border-top: 1px solid #e2e8f0; padding-top: 0.4rem; line-height: 1.3;">Project Engineer specializing in structural calculations, blueprints audits, and road construction...</p>
+                        </div>
+                    </div>
+                    <div class="template-info">
+                        <span class="template-name">Civil Engineer</span>
+                        <span class="template-tag">Engineering</span>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="template-card" data-job-title="electrical engineer">
+                    <div class="template-overlay">
+                        <button type="button" class="btn-example-builder" data-example-id="electrical-engineer">Use in Builder</button>
+                        <button type="button" class="btn-example-analyze" data-example-id="electrical-engineer">Analyze Score</button>
+                    </div>
+                    <div class="template-preview-wrapper" style="height: 190px; padding: 1.2rem; overflow: hidden;">
+                        <div style="font-size: 0.75rem; color: #475569; display: flex; flex-direction: column; gap: 0.3rem;">
+                            <strong style="font-size: 0.95rem; color: #0f172a;">Nikola Tesla</strong>
+                            <span style="font-weight: 600; color: var(--color-primary);">Electrical Engineer</span>
+                            <span style="font-size: 0.7rem; color: #94a3b8;">tesla@example.com | Colorado Springs, CO</span>
+                            <p style="margin-top: 0.4rem; border-top: 1px solid #e2e8f0; padding-top: 0.4rem; line-height: 1.3;">Innovative engineer with 7 years of designing grid infrastructure, power generators, and systems...</p>
+                        </div>
+                    </div>
+                    <div class="template-info">
+                        <span class="template-name">Electrical Engineer</span>
+                        <span class="template-tag">Engineering</span>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="template-card" data-job-title="mechanical engineer">
+                    <div class="template-overlay">
+                        <button type="button" class="btn-example-builder" data-example-id="mechanical-engineer">Use in Builder</button>
+                        <button type="button" class="btn-example-analyze" data-example-id="mechanical-engineer">Analyze Score</button>
+                    </div>
+                    <div class="template-preview-wrapper" style="height: 190px; padding: 1.2rem; overflow: hidden;">
+                        <div style="font-size: 0.75rem; color: #475569; display: flex; flex-direction: column; gap: 0.3rem;">
+                            <strong style="font-size: 0.95rem; color: #0f172a;">Tony Stark</strong>
+                            <span style="font-weight: 600; color: var(--color-primary);">Mechanical Engineer</span>
+                            <span style="font-size: 0.7rem; color: #94a3b8;">tony@example.com | Malibu, CA</span>
+                            <p style="margin-top: 0.4rem; border-top: 1px solid #e2e8f0; padding-top: 0.4rem; line-height: 1.3;">Aerospace and mechanical robotics expert with 9+ years of manufacturing hardware designs...</p>
+                        </div>
+                    </div>
+                    <div class="template-info">
+                        <span class="template-name">Mechanical Engineer</span>
+                        <span class="template-tag">Engineering</span>
+                    </div>
+                </div>
+                <!-- Card 4 -->
+                <div class="template-card" data-job-title="technician">
+                    <div class="template-overlay">
+                        <button type="button" class="btn-example-builder" data-example-id="technician-eng">Use in Builder</button>
+                        <button type="button" class="btn-example-analyze" data-example-id="technician-eng">Analyze Score</button>
+                    </div>
+                    <div class="template-preview-wrapper" style="height: 190px; padding: 1.2rem; overflow: hidden;">
+                        <div style="font-size: 0.75rem; color: #475569; display: flex; flex-direction: column; gap: 0.3rem;">
+                            <strong style="font-size: 0.95rem; color: #0f172a;">Peter Parker</strong>
+                            <span style="font-weight: 600; color: var(--color-primary);">Systems Technician</span>
+                            <span style="font-size: 0.7rem; color: #94a3b8;">peter@example.com | Queens, NY</span>
+                            <p style="margin-top: 0.4rem; border-top: 1px solid #e2e8f0; padding-top: 0.4rem; line-height: 1.3;">Hardware repairs specialist with 3 years of maintaining server rooms, network cabling, and routers...</p>
+                        </div>
+                    </div>
+                    <div class="template-info">
+                        <span class="template-name">Technician</span>
+                        <span class="template-tag">Engineering</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="examples-sublinks">
+                <button class="examples-sublink-btn" data-sub-example="process-engineer">Process Engineer</button>
+                <button class="examples-sublink-btn" data-sub-example="structural-engineer">Structural Engineer</button>
+                <button class="examples-sublink-btn" data-sub-example="agricultural-engineer">Agricultural Engineer</button>
+                <button class="examples-sublink-btn" data-sub-example="health-and-safety-engineer">Health And Safety Engineer</button>
+            </div>
+        </div>
+
+        <!-- CATEGORY: RETAIL -->
+        <div class="examples-section" id="cat-retail" data-cat-name="retail">
+            <div class="examples-section-header">
+                <div>
+                    <h2 class="examples-section-title">
+                        <i class="fas fa-shopping-cart" style="color: var(--color-primary);"></i> Retail
+                        <span class="examples-section-count">20</span>
+                    </h2>
+                    <p class="examples-section-desc">Stock your resume with retail-ready content that catches hiring managers' attention. Our examples help you ring up more interviews, whether you're a first-time cashier or seasoned floor manager.</p>
+                </div>
+            </div>
+            
+            <div class="templates-grid">
+                <!-- Card 1 -->
+                <div class="template-card" data-job-title="store manager">
+                    <div class="template-overlay">
+                        <button type="button" class="btn-example-builder" data-example-id="store-manager">Use in Builder</button>
+                        <button type="button" class="btn-example-analyze" data-example-id="store-manager">Analyze Score</button>
+                    </div>
+                    <div class="template-preview-wrapper" style="height: 190px; padding: 1.2rem; overflow: hidden;">
+                        <div style="font-size: 0.75rem; color: #475569; display: flex; flex-direction: column; gap: 0.3rem;">
+                            <strong style="font-size: 0.95rem; color: #0f172a;">Gordon Ramsay</strong>
+                            <span style="font-weight: 600; color: var(--color-primary);">Culinary Store Manager</span>
+                            <span style="font-size: 0.7rem; color: #94a3b8;">gordon@example.com | London, UK</span>
+                            <p style="margin-top: 0.4rem; border-top: 1px solid #e2e8f0; padding-top: 0.4rem; line-height: 1.3;">Dynamic store manager with 8+ years of store operations, sales target controls, and employee scheduling...</p>
+                        </div>
+                    </div>
+                    <div class="template-info">
+                        <span class="template-name">Store Manager</span>
+                        <span class="template-tag">Retail</span>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="template-card" data-job-title="shop assistant">
+                    <div class="template-overlay">
+                        <button type="button" class="btn-example-builder" data-example-id="shop-assistant">Use in Builder</button>
+                        <button type="button" class="btn-example-analyze" data-example-id="shop-assistant">Analyze Score</button>
+                    </div>
+                    <div class="template-preview-wrapper" style="height: 190px; padding: 1.2rem; overflow: hidden;">
+                        <div style="font-size: 0.75rem; color: #475569; display: flex; flex-direction: column; gap: 0.3rem;">
+                            <strong style="font-size: 0.95rem; color: #0f172a;">Rachel Green</strong>
+                            <span style="font-weight: 600; color: var(--color-primary);">Fashion Retail Assistant</span>
+                            <span style="font-size: 0.7rem; color: #94a3b8;">rachel@example.com | New York, NY</span>
+                            <p style="margin-top: 0.4rem; border-top: 1px solid #e2e8f0; padding-top: 0.4rem; line-height: 1.3;">Fashion consultant with 3 years of visual merchandising, stock logs controls, and customer relations...</p>
+                        </div>
+                    </div>
+                    <div class="template-info">
+                        <span class="template-name">Shop Assistant</span>
+                        <span class="template-tag">Retail</span>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="template-card" data-job-title="retail manager">
+                    <div class="template-overlay">
+                        <button type="button" class="btn-example-builder" data-example-id="retail-manager">Use in Builder</button>
+                        <button type="button" class="btn-example-analyze" data-example-id="retail-manager">Analyze Score</button>
+                    </div>
+                    <div class="template-preview-wrapper" style="height: 190px; padding: 1.2rem; overflow: hidden;">
+                        <div style="font-size: 0.75rem; color: #475569; display: flex; flex-direction: column; gap: 0.3rem;">
+                            <strong style="font-size: 0.95rem; color: #0f172a;">Michael Scott</strong>
+                            <span style="font-weight: 600; color: var(--color-primary);">Sales Manager</span>
+                            <span style="font-size: 0.7rem; color: #94a3b8;">michael@example.com | Scranton, PA</span>
+                            <p style="margin-top: 0.4rem; border-top: 1px solid #e2e8f0; padding-top: 0.4rem; line-height: 1.3;">Charismatic Sales Manager with 10+ years of leading regional sales teams and customer accounts...</p>
+                        </div>
+                    </div>
+                    <div class="template-info">
+                        <span class="template-name">Retail Manager</span>
+                        <span class="template-tag">Retail</span>
+                    </div>
+                </div>
+                <!-- Card 4 -->
+                <div class="template-card" data-job-title="cashier">
+                    <div class="template-overlay">
+                        <button type="button" class="btn-example-builder" data-example-id="cashier">Use in Builder</button>
+                        <button type="button" class="btn-example-analyze" data-example-id="cashier">Analyze Score</button>
+                    </div>
+                    <div class="template-preview-wrapper" style="height: 190px; padding: 1.2rem; overflow: hidden;">
+                        <div style="font-size: 0.75rem; color: #475569; display: flex; flex-direction: column; gap: 0.3rem;">
+                            <strong style="font-size: 0.95rem; color: #0f172a;">Kevin Malone</strong>
+                            <span style="font-weight: 600; color: var(--color-primary);">Retail Cashier Associate</span>
+                            <span style="font-size: 0.7rem; color: #94a3b8;">kevin@example.com | Scranton, PA</span>
+                            <p style="margin-top: 0.4rem; border-top: 1px solid #e2e8f0; padding-top: 0.4rem; line-height: 1.3;">Reliable cashier with 4 years of billing transactions, cash balancing, and registry reports...</p>
+                        </div>
+                    </div>
+                    <div class="template-info">
+                        <span class="template-name">Cashier</span>
+                        <span class="template-tag">Retail</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

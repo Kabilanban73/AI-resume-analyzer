@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generate Resume - AI Resume Analyzer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="render-page-body">
+
+    <!-- Print Control Bar (Hidden on print) -->
+    <div class="render-control-bar">
+        <div class="control-left">
+            <a href="templates.html" class="btn-control-back">
+                <i class="fas fa-arrow-left"></i> Back to Templates
+            </a>
+            <a href="dashboard.html" class="btn-control-back secondary-back">
+                <i class="fas fa-columns"></i> Dashboard
+            </a>
+        </div>
+        
+        <div class="control-center">
+            <label for="template-select" class="control-label">Choose Template Style:</label>
+            <select id="template-select" class="control-select">
+                <option value="classic">Classic (Serif Centered)</option>
+                <option value="traditional">Traditional (Elegant Block)</option>
+                <option value="prime-ats">Prime ATS (Clean Single-Column)</option>
+                <option value="specialist">Specialist (Indigo Modern Grid)</option>
+                <option value="clean">Clean (Minimalist Sans)</option>
+                <option value="simple-ats">Simple ATS (Clean Lines)</option>
+                <option value="corporate">Corporate (Executive Slate Banded)</option>
+                <option value="clear">Clear (Modern Teal Header)</option>
+                <option value="precision-ats">Precision ATS (Dense Bulleted)</option>
+            </select>
+        </div>
+        
+        <div class="control-right">
+            <button type="button" id="btn-print-resume" class="btn-control-print">
+                <i class="fas fa-download"></i> Save / Download PDF
+            </button>
+        </div>
+    </div>
+
+    <!-- Error/Loading indicators -->
+    <div id="render-loading" class="render-info-box">
+        <i class="fas fa-circle-notch fa-spin"></i> Preparing your professional layout...
+    </div>
+    <div id="render-error" class="render-info-box danger" style="display: none;">
+        <i class="fas fa-exclamation-triangle"></i> <span id="render-error-text">Failed to fetch resume text content.</span>
+    </div>
+
+    <!-- Printable Target Container -->
+    <div class="resume-sheet-container">
+        <div id="resume-render-target">
+            <!-- Dynamically generated template markup injected here -->
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

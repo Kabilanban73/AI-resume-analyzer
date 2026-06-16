@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Analyzer - Maximize Your Career Potential</title>
+    <!-- Premium Fonts and Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header / Nav -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-cubes"></i> AI Resume Analyzer
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li data-auth-only style="display: none;"><a href="dashboard.html">Dashboard</a></li>
+                <li data-auth-only style="display: none;"><a href="upload.html">Scan Resume</a></li>
+                <li data-guest-only><a href="login.html">Login</a></li>
+                <li data-guest-only><a href="register.html">Register</a></li>
+                <li data-auth-only style="display: none;" class="auth-user-block">
+                    <span id="nav-username" style="color: var(--color-primary); margin-right: 15px; font-weight: 700;"></span>
+                    <button id="btn-logout" class="btn-nav-action"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                </li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section" style="max-width: 800px; margin: 4rem auto; padding: 0 2rem; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2rem;">
+        <div class="hero-text" style="display: flex; flex-direction: column; gap: 0.8rem; align-items: center; text-align: center; width: 100%;">
+            <span class="hero-subtitle">Next-Gen Resume Scanner</span>
+            <h1 style="font-size: 3.5rem; line-height: 1.15; font-weight: 800; color: var(--text-main); margin-bottom: 0.5rem; letter-spacing: -1px;">Is your resume<br><span style="background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">good enough?</span></h1>
+            <p style="font-size: 1.1rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 1.2rem; max-width: 600px;">
+                A professional, free AI resume checker running 19 crucial ATS compliance checks to guarantee your resume is ready to win top interview callbacks.
+            </p>
+            
+            <!-- Dotted Upload Card (shown for guests, or logged-in users who haven't scanned yet) -->
+            <div id="dropzone-home" class="dotted-upload-zone" style="margin: 1.5rem auto 0; width: 100%; max-width: 500px;">
+                <div style="background: rgba(79, 70, 229, 0.08); width: 52px; height: 52px; border-radius: 50%; display: flex; justify-content: center; align-items: center; color: var(--color-primary); margin: 0 auto 0.8rem;">
+                    <i class="fas fa-cloud-upload-alt" style="font-size: 1.5rem;"></i>
+                </div>
+                <h4 style="font-size: 1.05rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.2rem; line-height: 1.3;">Drop your CV here or click to browse.</h4>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.2rem;">PDF, DOCX & TXT formats supported (Max 2MB).</p>
+                
+                <button type="button" id="btn-upload-home" class="btn-emerald">Upload Your Resume</button>
+                <input type="file" id="file-input-home" style="display: none;" accept=".pdf,.docx,.txt">
+                
+                <div class="privacy-badge">
+                    <i class="fas fa-shield-alt"></i> Safe and secure parsing
+                </div>
+                <div id="home-upload-status" style="display: none; margin-top: 1rem;"></div>
+            </div>
+
+            <!-- Latest Scan Report Panel (Hidden by default, shown dynamically via JS if logged in with scan history) -->
+            <div id="home-report-container" class="home-report-panel" style="display: none;">
+                <div class="home-report-meta">
+                    <div style="text-align: left;">
+                        <span id="home-status-badge" style="background: rgba(16, 185, 129, 0.1); color: var(--color-success); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;">Analyzed</span>
+                        <h4 id="home-filename" style="margin-top: 0.4rem; font-size: 1.1rem; font-weight: 700; color: var(--text-main);">latest_resume.pdf</h4>
+                    </div>
+                    <span id="home-issues-text" style="font-size: 0.85rem; color: var(--color-danger); font-weight: 600;">0 issues found</span>
+                </div>
+                
+                <div class="home-report-details">
+                    <!-- Circular Gauge -->
+                    <svg width="90" height="90" viewBox="0 0 60 60" style="transform: rotate(-90deg);">
+                        <!-- Background circle -->
+                        <circle cx="30" cy="30" r="25" fill="none" stroke="#e2e8f0" stroke-width="5" />
+                        <!-- Foreground progress arc. Circumference is 157.079 -->
+                        <circle id="home-gauge-path" cx="30" cy="30" r="25" fill="none" stroke="url(#primaryGrad)" stroke-width="5" stroke-dasharray="157" stroke-dashoffset="157" stroke-linecap="round" style="transition: stroke-dashoffset 1.5s ease-in-out;" />
+                        <defs>
+                            <linearGradient id="primaryGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#4f46e5" />
+                                <stop offset="100%" stop-color="#0ea5e9" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    
+                    <div class="home-report-stats" style="text-align: left;">
+                        <span style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px;">Latest ATS Score</span>
+                        <div style="display: flex; align-items: baseline; gap: 0.1rem;">
+                            <span id="home-ats-score" style="font-size: 2.4rem; font-weight: 800; color: var(--text-main); line-height: 1;">0</span>
+                            <span style="font-size: 1rem; font-weight: 700; color: var(--text-muted);">/100</span>
+                        </div>
+                        <span id="home-target-role" style="font-size: 0.85rem; font-weight: 600; color: var(--color-primary); text-transform: uppercase; letter-spacing: 0.5px;">Target Role</span>
+                    </div>
+                </div>
+
+                <!-- Job Match Slider -->
+                <div style="text-align: left;">
+                    <span style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px;">Job Alignment Fit</span>
+                    <div class="home-slider-container">
+                        <div class="home-slider-bg">
+                            <div id="home-slider-fill" class="home-slider-fill"></div>
+                        </div>
+                        <div id="home-slider-pin" class="home-slider-pin">0%</div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 0.5rem; display: flex; justify-content: center;">
+                    <a id="home-report-link" href="#" class="btn-primary">
+                        <i class="fas fa-chart-pie"></i> View Full Analysis Report
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    
+
+    <!-- JS script -->
+    <script src="js/main.js"></script>
+</body>
+</html>
